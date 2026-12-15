@@ -16,8 +16,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link id="manifestLink" rel="manifest" />
 <style>
-:root{color-scheme:dark light;--bg:#000;--menu:#2b2c2f;--drawer:#0d0d0f;--pill:#232325;--tx:#fff;--tx2:#8e8e93;--blue:#3a86ec;--red:#ec5b5f;--green:#2ecc71;--line:#2a2a2d;--menuline:#3a3c42;--jm:#1e6fe6;--dots:#55555a;--sect:#161618;--price:#d4d4d8;--time:#a0a0a5;--inbg:#1c1c1e;--inbd:#343438;--pillb:#1c2738;--pillr:#3a1e20;--emp:#323233}
-@media (prefers-color-scheme:light){:root{--bg:#fff;--menu:#f4f4f7;--drawer:#fff;--pill:#e8e8ee;--tx:#000;--tx2:#6e6e73;--blue:#1e6fe6;--red:#e03e43;--green:#1e9e54;--line:#dedee3;--menuline:#dcdce2;--jm:#1e6fe6;--dots:#b4b4ba;--sect:#f0f0f4;--price:#55555b;--time:#6e6e73;--inbg:#f2f2f6;--inbd:#d0d0d8;--pillb:#e3edfc;--pillr:#fde4e5;--emp:#e1e1e6}}
+:root{color-scheme:dark light;--bg:#000;--menu:#2b2c2f;--drawer:#0d0d0f;--pill:#232325;--tx:#fff;--tx2:#8e8e93;--blue:#3a86ec;--red:#ec5b5f;--line:#2a2a2d;--menuline:#3a3c42;--jm:#1e6fe6;--dots:#55555a;--sect:#161618;--price:#d4d4d8;--time:#a0a0a5;--inbg:#1c1c1e;--inbd:#343438;--pillb:#1c2738;--pillr:#3a1e20;--emp:#323233}
+@media (prefers-color-scheme:light){:root{--bg:#fff;--menu:#f4f4f7;--drawer:#fff;--pill:#e8e8ee;--tx:#000;--tx2:#6e6e73;--blue:#1e6fe6;--red:#e03e43;--line:#dedee3;--menuline:#dcdce2;--jm:#1e6fe6;--dots:#b4b4ba;--sect:#f0f0f4;--price:#55555b;--time:#6e6e73;--inbg:#f2f2f6;--inbd:#d0d0d8;--pillb:#e3edfc;--pillr:#fde4e5;--emp:#e1e1e6}}
 html{background:var(--bg)}
 *{box-sizing:border-box;margin:0;padding:0;font-family:"Roboto Condensed","Arial Narrow",Roboto,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none}
 body{background:var(--bg);color:var(--tx);height:100dvh;display:flex;flex-direction:column;overflow:hidden}
@@ -41,7 +41,7 @@ body{background:var(--bg);color:var(--tx);height:100dvh;display:flex;flex-direct
 .summary-dots{flex:1;height:4px;margin:0 10px 4px;background:radial-gradient(circle,var(--dots) 1.3px,transparent 1.7px) 0 0/8px 4px repeat-x}
 .summary-value{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .section-header{background:var(--sect);padding:7px 14px;display:flex;justify-content:space-between;color:var(--tx2);font-size:13.5px;font-weight:500}
-.history-subtabs{display:flex}
+.history-subtabs{display:flex;border-bottom:1px solid var(--line)}
 .history-subtab{flex:1;text-align:center;padding:15px 0 13px;font-size:16px;font-weight:500;color:var(--tx2);border-bottom:3px solid transparent;cursor:pointer;text-transform:uppercase}
 .history-subtab.active{color:var(--tx);border-bottom-color:var(--blue)}
 .period-backdrop{position:fixed;inset:0;z-index:40;display:none}
@@ -60,8 +60,9 @@ body{background:var(--bg);color:var(--tx);height:100dvh;display:flex;flex-direct
 .custom-range-box input{flex:1;background:var(--inbg);border:1px solid var(--inbd);color:var(--tx);padding:6px 8px;border-radius:6px;font-size:13px;user-select:text}
 .empty-history{height:calc(100dvh - 58px - 62px - 60px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
 .empty-history-text{font-size:17px;color:var(--tx2)}
-.position-item{padding:7px 14px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:3px}
-.pos-main-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+
+/* Trade position row */
+.position-item{padding:7px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
 .pos-left{display:flex;flex-direction:column;gap:1px;min-width:0}
 .pos-top{font-size:17px;font-weight:700;line-height:1.3}
 .pos-type-buy{color:var(--blue);font-weight:500}.pos-type-sell{color:var(--red);font-weight:500}
@@ -70,10 +71,20 @@ body{background:var(--bg);color:var(--tx);height:100dvh;display:flex;flex-direct
 .arr{display:inline-block;width:16px;height:9px;background:var(--price);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9' viewBox='0 0 16 9' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='1' y1='4.5' x2='14.5' y2='4.5'/%3E%3Cpolyline points='11 1 14.8 4.5 11 8'/%3E%3C/svg%3E") no-repeat center;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9' viewBox='0 0 16 9' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='1' y1='4.5' x2='14.5' y2='4.5'/%3E%3Cpolyline points='11 1 14.8 4.5 11 8'/%3E%3C/svg%3E") no-repeat center}
 .pos-time{font-size:15px;color:var(--time);font-variant-numeric:tabular-nums;line-height:1.3}
 .pos-right{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.3;flex-shrink:0;text-align:right}
-.sltp-line{display:flex;align-items:center;gap:14px;font-size:13.5px;color:var(--tx2);font-variant-numeric:tabular-nums}
-.sl-mark{color:var(--red);font-weight:700;margin-right:3px}
-.tp-mark{color:var(--green);font-weight:700;margin-right:3px}
-.sltp-num{color:var(--price);font-weight:500}
+
+/* MT5 Authentic History Card */
+.mt5-hist-card{padding:10px 14px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:3px}
+.mt5-hist-line{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.mt5-sym-row{font-size:18px;font-weight:700;line-height:1.25}
+.mt5-close-time{font-size:15px;color:var(--time);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mt5-price-row{font-size:17px;font-weight:500;color:var(--price);font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:6px;line-height:1.3}
+.mt5-profit{font-size:17.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mt5-meta-line{display:flex;justify-content:space-between;align-items:center;font-size:15px;line-height:1.38;color:var(--tx2);font-variant-numeric:tabular-nums;margin-top:1px}
+.mt5-meta-left{display:flex;align-items:center;gap:22px}
+.mt5-meta-right{display:flex;align-items:center;justify-content:space-between;min-width:162px;gap:14px}
+.mt5-val-light{color:var(--price);font-weight:500}
+.mt5-lbl-muted{color:var(--tx2)}
+
 .bottom-nav{height:calc(62px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);border-top:1px solid var(--line);display:flex;align-items:center;flex-shrink:0;padding:4px 0 6px}
 .nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--tx);font-size:13px;font-weight:500;cursor:pointer;flex:1;position:relative}
 .nav-item svg{color:var(--tx2)}
@@ -253,30 +264,34 @@ function toTs(str){
   return Math.floor(Date.UTC(Y,M-1,D,h,m,s)/1000);
 }
 
-/* ---- Trades from sent screenshots ---- */
+/* ---- Trades extracted from sent MT5 screenshots ---- */
 const SCREENSHOT_TRADES=[
-  {symbol:"XAUUSDm",type:"buy",volume:0.10,openPrice:3688.322,closePrice:3698.494,sl:3688.398,tp:3698.494,profit:101.72,swap:0,commission:0,digits:3,timeStr:"2026.12.15 15:11:13",time:toTs("2026.12.15 15:11:13")},
-  {symbol:"AUDCADm",type:"sell",volume:0.10,openPrice:0.94246,closePrice:0.92788,sl:0.94247,tp:0.92293,profit:101.19,swap:0,commission:0,digits:5,timeStr:"2026.12.15 15:04:23",time:toTs("2026.12.15 15:04:23")},
-  {symbol:"GBPCADm",type:"sell",volume:0.10,openPrice:1.86322,closePrice:1.84886,sl:1.86942,tp:1.84886,profit:99.66,swap:0,commission:0,digits:5,timeStr:"2026.12.15 15:04:14",time:toTs("2026.12.15 15:04:14")},
-  {symbol:"CHFJPYm",type:"sell",volume:0.10,openPrice:187.958,closePrice:186.367,sl:187.951,tp:186.141,profit:98.24,swap:0,commission:0,digits:3,timeStr:"2026.12.15 15:03:43",time:toTs("2026.12.15 15:03:43")},
-  {symbol:"NZDCHFm",type:"buy",volume:0.10,openPrice:0.46065,closePrice:0.46479,sl:0.45623,tp:0.47110,profit:47.66,swap:0,commission:0,digits:5,timeStr:"2026.12.15 13:10:45",time:toTs("2026.12.15 13:10:45")},
-  {symbol:"EURUSDm",type:"sell",volume:0.10,openPrice:1.07976,closePrice:1.07325,sl:1.07965,tp:1.06729,profit:65.10,swap:0,commission:0,digits:5,timeStr:"2026.12.15 12:35:19",time:toTs("2026.12.15 12:35:19")},
-  {symbol:"AUDJPYm",type:"sell",volume:0.10,openPrice:105.387,closePrice:104.390,sl:105.389,tp:104.039,profit:61.54,swap:0,commission:0,digits:3,timeStr:"2026.12.15 12:35:13",time:toTs("2026.12.15 12:35:13")},
-  {symbol:"GBPJPYm",type:"sell",volume:0.10,openPrice:208.855,closePrice:207.547,sl:208.852,tp:206.710,profit:80.81,swap:0,commission:0,digits:3,timeStr:"2026.12.15 09:39:31",time:toTs("2026.12.15 09:39:31")},
-  {symbol:"XAUUSDm",type:"buy",volume:0.10,openPrice:3671.832,closePrice:3681.875,sl:3671.880,tp:3681.875,profit:100.43,swap:0,commission:0,digits:3,timeStr:"2026.12.15 02:26:21",time:toTs("2026.12.15 02:26:21")},
-  {symbol:"XAUUSDm",type:"buy",volume:0.10,openPrice:3676.060,closePrice:3676.076,sl:3676.076,tp:3685.982,profit:0.16,swap:0,commission:0,digits:3,timeStr:"2026.12.15 01:00:04",time:toTs("2026.12.15 01:00:04")},
-  {symbol:"XAUUSDm",type:"buy",volume:0.10,openPrice:3678.203,closePrice:3678.142,sl:3678.142,tp:3688.254,profit:-0.61,swap:0,commission:0,digits:3,timeStr:"2026.12.15 00:32:58",time:toTs("2026.12.15 00:32:58")},
-  {symbol:"AUDUSDm",type:"sell",volume:0.10,openPrice:0.65314,closePrice:0.64538,sl:0.65527,tp:0.64538,profit:77.60,swap:0,commission:0,digits:5,timeStr:"2026.12.15 00:02:02",time:toTs("2026.12.15 00:02:02")},
-  {symbol:"EURUSDm",type:"sell",volume:0.10,openPrice:1.08310,closePrice:1.07432,sl:1.08567,tp:1.07432,profit:87.80,swap:0,commission:0,digits:5,timeStr:"2026.12.14 23:58:19",time:toTs("2026.12.14 23:58:19")},
-  {symbol:"NZDUSDm",type:"sell",volume:0.10,openPrice:0.54326,closePrice:0.53484,sl:0.54328,tp:0.53325,profit:84.20,swap:0,commission:0,digits:5,timeStr:"2026.12.14 23:57:51",time:toTs("2026.12.14 23:57:51")},
-  {symbol:"EURCHFm",type:"buy",volume:0.10,openPrice:0.92641,closePrice:0.93086,sl:0.92651,tp:0.93513,profit:51.35,swap:0,commission:0,digits:5,timeStr:"2026.12.14 23:54:00",time:toTs("2026.12.14 23:54:00")},
-  {symbol:"EURAUDm",type:"buy",volume:0.10,openPrice:1.64956,closePrice:1.66505,sl:1.64954,tp:1.66505,profit:99.94,swap:0,commission:0,digits:5,timeStr:"2026.12.14 17:25:37",time:toTs("2026.12.14 17:25:37")}
+  {ticket:"3045710713",symbol:"XAUUSDm",type:"buy",volume:0.10,openPrice:3688.322,closePrice:3698.494,sl:3688.398,tp:3698.494,profit:101.72,swap:0.00,commission:0.00,digits:3,openTime:"2026.12.15 15:06:16",timeStr:"2026.12.15 15:11:13",time:toTs("2026.12.15 15:11:13")},
+  {ticket:"2993673615",symbol:"AUDCADm",type:"sell",volume:0.10,openPrice:0.94246,closePrice:0.92788,sl:0.94247,tp:0.92293,profit:101.19,swap:0.00,commission:0.00,digits:5,openTime:"2026.12.09 14:58:21",timeStr:"2026.12.15 15:04:23",time:toTs("2026.12.15 15:04:23")},
+  {ticket:"2993679599",symbol:"GBPCADm",type:"sell",volume:0.10,openPrice:1.86322,closePrice:1.84886,sl:1.86942,tp:1.84886,profit:99.66,swap:0.00,commission:0.00,digits:5,openTime:"2026.12.09 14:58:42",timeStr:"2026.12.15 15:04:14",time:toTs("2026.12.15 15:04:14")},
+  {ticket:"3016980767",symbol:"CHFJPYm",type:"sell",volume:0.10,openPrice:187.958,closePrice:186.367,sl:187.951,tp:186.141,profit:98.24,swap:0.00,commission:0.00,digits:3,openTime:"2026.12.11 09:02:14",timeStr:"2026.12.15 15:03:43",time:toTs("2026.12.15 15:03:43")},
+  {ticket:"2386671071",symbol:"NZDCHFm",type:"buy",volume:0.10,openPrice:0.46065,closePrice:0.46479,sl:0.45623,tp:0.47110,profit:47.66,swap:0.00,commission:0.00,digits:5,openTime:"2026.12.08 03:21:45",timeStr:"2026.12.15 13:10:45",time:toTs("2026.12.15 13:10:45")},
+  {ticket:"3008933634",symbol:"EURUSDm",type:"sell",volume:0.10,openPrice:1.07976,closePrice:1.07325,sl:1.07965,tp:1.06729,profit:65.10,swap:0.00,commission:0.00,digits:5,openTime:"2026.12.10 15:00:00",timeStr:"2026.12.15 12:35:19",time:toTs("2026.12.15 12:35:19")},
+  {ticket:"3010647904",symbol:"AUDJPYm",type:"sell",volume:0.10,openPrice:105.387,closePrice:104.390,sl:105.389,tp:104.039,profit:61.54,swap:0.00,commission:0.00,digits:3,openTime:"2026.12.10 17:00:00",timeStr:"2026.12.15 12:35:13",time:toTs("2026.12.15 12:35:13")},
+  {ticket:"3011263410",symbol:"GBPJPYm",type:"sell",volume:0.10,openPrice:208.855,closePrice:207.547,sl:208.852,tp:206.710,profit:80.81,swap:0.00,commission:0.00,digits:3,openTime:"2026.12.10 18:00:01",timeStr:"2026.12.15 09:39:31",time:toTs("2026.12.15 09:39:31")},
+  {ticket:"3039061913",symbol:"XAUUSDm",type:"buy",volume:0.10,openPrice:3671.832,closePrice:3681.875,sl:3671.880,tp:3681.875,profit:100.43,swap:0.00,commission:0.00,digits:3,openTime:"2026.12.15 01:04:09",timeStr:"2026.12.15 02:26:21",time:toTs("2026.12.15 02:26:21")},
+  {ticket:"3038978623",symbol:"XAUUSDm",type:"buy",volume:0.10,openPrice:3676.060,closePrice:3676.076,sl:3676.076,tp:3685.982,profit:0.16,swap:0.00,commission:0.00,digits:3,openTime:"2026.12.15 00:46:28",timeStr:"2026.12.15 01:00:04",time:toTs("2026.12.15 01:00:04")},
+  {ticket:"3038881789",symbol:"XAUUSDm",type:"buy",volume:0.10,openPrice:3678.203,closePrice:3678.142,sl:3678.142,tp:3688.254,profit:-0.61,swap:0.00,commission:0.00,digits:3,openTime:"2026.12.15 00:25:31",timeStr:"2026.12.15 00:32:58",time:toTs("2026.12.15 00:32:58")},
+  {ticket:"3016980555",symbol:"AUDUSDm",type:"sell",volume:0.10,openPrice:0.65314,closePrice:0.64538,sl:0.65527,tp:0.64538,profit:77.60,swap:0.00,commission:0.00,digits:5,openTime:"2026.12.11 09:02:12",timeStr:"2026.12.15 00:02:02",time:toTs("2026.12.15 00:02:02")},
+  {ticket:"3016983558",symbol:"EURUSDm",type:"sell",volume:0.10,openPrice:1.08310,closePrice:1.07432,sl:1.08567,tp:1.07432,profit:87.80,swap:0.00,commission:0.00,digits:5,openTime:"2026.12.11 09:02:30",timeStr:"2026.12.14 23:58:19",time:toTs("2026.12.14 23:58:19")},
+  {ticket:"2993681633",symbol:"NZDUSDm",type:"sell",volume:0.10,openPrice:0.54326,closePrice:0.53484,sl:0.54328,tp:0.53325,profit:84.20,swap:0.00,commission:0.00,digits:5,openTime:"2026.12.09 14:58:54",timeStr:"2026.12.14 23:57:51",time:toTs("2026.12.14 23:57:51")},
+  {ticket:"2383944444",symbol:"EURCHFm",type:"buy",volume:0.10,openPrice:0.92641,closePrice:0.93086,sl:0.92651,tp:0.93513,profit:51.35,swap:0.00,commission:0.00,digits:5,openTime:"2026.12.07 17:10:11",timeStr:"2026.12.14 23:54:00",time:toTs("2026.12.14 23:54:00")},
+  {ticket:"2381878631",symbol:"EURAUDm",type:"buy",volume:0.10,openPrice:1.64956,closePrice:1.66505,sl:1.64954,tp:1.66505,profit:99.94,swap:0.00,commission:0.00,digits:5,openTime:"2026.12.07 13:41:10",timeStr:"2026.12.14 17:25:37",time:toTs("2026.12.14 17:25:37")}
 ];
 
 let activeTab="trade",historySubtab="positions",historyPeriod="today",symbolFilter="ALL";
-let latestData={balance:0,equity:0,margin:0,freeMargin:0,marginLevel:0,positions:[],history:SCREENSHOT_TRADES};
+let latestData={balance:0,equity:0,margin:0,freeMargin:0,marginLevel:0,positions:[],history:[...SCREENSHOT_TRADES]};
 let historyCache=[],histFromNode=false,lastHistSig="";
 let serverOffset=-new Date().getTimezoneOffset()*60, lastSig="";
+
+function getAllHistory(){
+  return historyCache.length ? [...SCREENSHOT_TRADES, ...historyCache] : [...SCREENSHOT_TRADES];
+}
 
 const nowSrv=()=>Math.floor(Date.now()/1000+serverOffset);
 const dayStart=s=>Math.floor(s/86400)*86400;
@@ -331,7 +346,7 @@ function switchTab(tab){
   document.getElementById("navTrade").classList.toggle("active",!h);
   document.getElementById("navHistory").classList.toggle("active",h);
   refreshHeader();
-  if(h){updatePeriodLabels();renderHistory(latestData);fetchHistory();}
+  if(h){latestData.history=getAllHistory();updatePeriodLabels();renderHistory(latestData);fetchHistory();}
 }
 function togglePeriodDropdown(){
   const dd=document.getElementById("periodDropdown"),n=!dd.classList.contains("open");
@@ -357,7 +372,7 @@ function setHistorySubtab(s){
 function scrollHistoryToSummary(){const el=document.getElementById("historySummarySection");if(el.style.display!=="none")el.scrollIntoView({behavior:"smooth",block:"start"});}
 function openSymbolFilter(){
   const syms=new Set(["ALL"]);
-  (latestData.history||[]).forEach(d=>{if(d.symbol&&String(d.symbol).toLowerCase()!=="balance")syms.add(String(d.symbol));});
+  getAllHistory().forEach(d=>{if(d.symbol&&String(d.symbol).toLowerCase()!=="balance")syms.add(String(d.symbol));});
   document.getElementById("selSymbolFilter").innerHTML=[...syms].map(s=>`<option value="${s}" ${s===symbolFilter?"selected":""}>${s==="ALL"?"All symbols":s}</option>`).join("");
   document.getElementById("symbolModal").classList.add("open");
 }
@@ -414,7 +429,7 @@ function filterDeals(deals){
 const EMPTY=`<div class="empty-history"><svg width="158" height="158" viewBox="0 0 64 64"><path style="fill:var(--emp)" d="M17 6h30q3 0 4 3l7 19v26q0 4-4 4H10q-4 0-4-4V28l7-19q1-3 4-3z"/><path style="fill:var(--bg)" d="M20.5 12h23q2 0 2.800 2.200l4 11.800q.7 2.200-1.800 2.200H40V32q0 5.500-8 5.500T24 32v-3.800H16.500q-2.500 0-1.800-2.200l4-11.800Q19.500 12 20.500 12z"/></svg><div class="empty-history-text">Empty history</div></div>`;
 
 function renderHistory(data){
-  const deals=filterDeals(Array.isArray(data.history)?data.history:[]);
+  const deals=filterDeals(getAllHistory());
   const listEl=document.getElementById("historyList"),sumEl=document.getElementById("historySummarySection");
   const isTrade=d=>String(d.type||"").toLowerCase()!=="balance";
   const rows=historySubtab==="positions"?deals.filter(isTrade):historySubtab==="deals"?deals:[];
@@ -442,15 +457,62 @@ function renderHistory(data){
   appendRows();
 }
 const PAGE=50;let viewRows=[],shown=0;
+
 function rowHtml(d){
   const type=String(d.type||"").toLowerCase(),bal=type==="balance";
   const v=bal?Number(d.profit??d.total??0):Number(d.total??d.profit??0);
   const dg=Number(d.digits??2);
   const o=d.openPrice!=null?d.openPrice:d.price,c=d.closePrice!=null?d.closePrice:d.price;
-  const title=bal?(v>=0?"Balance (Deposit)":"Balance (Withdrawal)"):`${d.symbol}, <span class="${type==="buy"?"pos-type-buy":"pos-type-sell"}">${type} ${Number(d.volume||0).toFixed(2)}</span>`;
-  const sltp=(!bal&&(d.sl!=null||d.tp!=null))?`<div class="sltp-line"><span><span class="sl-mark">S/L:</span><span class="sltp-num">${d.sl!=null?fmtPrice(d.sl,dg):"—"}</span></span><span><span class="tp-mark">T/P:</span><span class="sltp-num">${d.tp!=null?fmtPrice(d.tp,dg):"—"}</span></span></div>`:"";
-  return `<div class="position-item"><div class="pos-main-row"><div class="pos-left"><div class="pos-top">${title}</div>${bal?"":`<div class="pos-prices">${fmtPrice(o,dg)}${ARROW}${fmtPrice(c,dg)}</div>`}</div><div class="pos-right-col"><div class="pos-time">${dealTime(d)}</div><div class="pos-right ${v>=0?"profit-pos":"profit-neg"}">${v.toFixed(2)}</div></div></div>${sltp}</div>`;
+
+  if(bal){
+    const title=v>=0?"Balance (Deposit)":"Balance (Withdrawal)";
+    return `<div class="mt5-hist-card"><div class="mt5-hist-line"><div class="mt5-sym-row">${title}</div><div class="mt5-close-time">${dealTime(d)}</div></div><div class="mt5-hist-line"><div></div><div class="mt5-profit ${v>=0?"profit-pos":"profit-neg"}">${v.toFixed(2)}</div></div></div>`;
+  }
+
+  const slStr=d.sl!=null?fmtPrice(d.sl,dg):"0.00";
+  const tpStr=d.tp!=null?fmtPrice(d.tp,dg):"0.00";
+  const swStr=Number(d.swap||0).toFixed(2);
+  const cmStr=Number(d.commission||0).toFixed(2);
+  const ticketStr=d.ticket?`#${d.ticket}`:"";
+  const openStr=d.openTime||"";
+
+  return `
+  <div class="mt5-hist-card">
+    <div class="mt5-hist-line">
+      <div class="mt5-sym-row">${d.symbol}, <span class="${type==="buy"?"pos-type-buy":"pos-type-sell"}">${type} ${Number(d.volume||0).toFixed(2)}</span></div>
+      <div class="mt5-close-time">${dealTime(d)}</div>
+    </div>
+    <div class="mt5-hist-line">
+      <div class="mt5-price-row">${fmtPrice(o,dg)}${ARROW}${fmtPrice(c,dg)}</div>
+      <div class="mt5-profit ${v>=0?"profit-pos":"profit-neg"}">${v.toFixed(2)}</div>
+    </div>
+    <div class="mt5-meta-line">
+      <div class="mt5-meta-left">
+        <span class="mt5-val-light">${ticketStr}</span>
+        <span><span class="mt5-lbl-muted">Open:</span> <span class="mt5-val-light">${openStr}</span></span>
+      </div>
+    </div>
+    <div class="mt5-meta-line">
+      <div class="mt5-meta-left">
+        <span><span class="mt5-lbl-muted">S / L:</span> <span class="mt5-val-light">${slStr}</span></span>
+      </div>
+      <div class="mt5-meta-right">
+        <span class="mt5-lbl-muted">Swap:</span>
+        <span class="mt5-val-light">${swStr}</span>
+      </div>
+    </div>
+    <div class="mt5-meta-line">
+      <div class="mt5-meta-left">
+        <span><span class="mt5-lbl-muted">T / P:</span> <span class="mt5-val-light">${tpStr}</span></span>
+      </div>
+      <div class="mt5-meta-right">
+        <span class="mt5-lbl-muted">Commission:</span>
+        <span class="mt5-val-light">${cmStr}</span>
+      </div>
+    </div>
+  </div>`;
 }
+
 function appendRows(){
   if(shown>=viewRows.length)return;
   const next=viewRows.slice(shown,shown+PAGE);shown+=next.length;
@@ -462,7 +524,7 @@ document.getElementById("historyView").addEventListener("scroll",function(){
 
 function renderData(data){
   if(!histFromNode&&Array.isArray(data.history)&&data.history.length)historyCache=data.history;
-  data.history=historyCache.length?historyCache:SCREENSHOT_TRADES;
+  data.history=getAllHistory();
   latestData=data;
   const bal=Number(data.balance||0),eq=Number(data.equity||0),profit=eq-bal;
   document.getElementById("valBalance").textContent=formatNum(bal);
@@ -480,7 +542,7 @@ function renderData(data){
   document.getElementById("rowMarginLevel").style.display=show?"flex":"none";
   document.getElementById("positionsList").innerHTML=pos.map(p=>{
     const buy=String(p.type).toLowerCase()==="buy",d=Number(p.digits??2);
-    return `<div class="position-item"><div class="pos-main-row"><div class="pos-left"><div class="pos-top">${p.symbol}, <span class="${buy?"pos-type-buy":"pos-type-sell"}">${p.type} ${Number(p.volume).toFixed(2)}</span></div><div class="pos-prices">${fmtPrice(p.openPrice,d)}${ARROW}${fmtPrice(p.currentPrice,d)}</div></div><div class="pos-right ${Number(p.profit)>=0?"profit-pos":"profit-neg"}">${Number(p.profit).toFixed(2)}</div></div></div>`;
+    return `<div class="position-item"><div class="pos-left"><div class="pos-top">${p.symbol}, <span class="${buy?"pos-type-buy":"pos-type-sell"}">${p.type} ${Number(p.volume).toFixed(2)}</span></div><div class="pos-prices">${fmtPrice(p.openPrice,d)}${ARROW}${fmtPrice(p.currentPrice,d)}</div></div><div class="pos-right ${Number(p.profit)>=0?"profit-pos":"profit-neg"}">${Number(p.profit).toFixed(2)}</div></div>`;
   }).join("");
 }
 
@@ -495,7 +557,7 @@ async function fetchHistory(){
     const hs=arr.length+"|"+(arr[0]&&arr[0].time)+"|"+(arr[arr.length-1]&&arr[arr.length-1].time);
     if(histFromNode&&hs===lastHistSig)return;
     lastHistSig=hs;histFromNode=true;historyCache=arr;
-    latestData.history=historyCache;
+    latestData.history=getAllHistory();
     if(activeTab==="history")renderHistory(latestData);
   }catch(e){}
 }
