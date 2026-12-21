@@ -8,6 +8,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>MetaTrader 5 — History</title>
+<link rel="manifest" href="./manifest.json" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+<link rel="apple-touch-icon" href="./icon-192.png" />
 <meta name="claude:search" content="Combined MetaTrader 5 mobile History screen (Positions, Orders, Deals) merging closed trades from several accounts, with period and symbol filters, profit summary and a tappable green or red marker beside each trade. Dark theme like the MT5 app.">
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -309,6 +312,7 @@ lst.addEventListener("contextmenu",e=>e.preventDefault());
 function closeCf(){$("cf").classList.remove("open");pend=null}
 function cfDel(){if(pend){if(String(pend).startsWith("x")){X=X.filter(x=>x.id!==pend);saveX()}DEL.add(pend);saveDel()}closeCf();render()}
 function restoreDel(){DEL.clear();saveDel();closeAdd();render()}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").catch(()=>{})})}
 buildDD();labels();render();
 </script>
 </body>
