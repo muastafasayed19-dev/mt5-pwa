@@ -29,6 +29,8 @@ body{background:var(--bg);color:var(--tx);height:100dvh;display:flex;flex-direct
 .title-sub-muted{font-size:18px;font-weight:400;color:var(--tx2);line-height:1.25}
 .profit-pos{color:var(--blue)}.profit-neg{color:var(--red)}
 .topbar-actions{display:flex;align-items:center;gap:20px}
+.install-btn{display:none;background:var(--blue);color:#fff;border:none;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.install-btn.show{display:inline-flex;align-items:center;gap:6px}
 .content{flex:1;overflow-y:auto;scrollbar-width:none}
 .content::-webkit-scrollbar{display:none;width:0}
 .summary-section{padding:14px 14px 12px;border-bottom:1px solid var(--line)}
@@ -107,6 +109,7 @@ body{background:var(--bg);color:var(--tx);height:100dvh;display:flex;flex-direct
     <div class="title-group"><span class="title-main">History</span><span id="topSub" class="title-sub-muted">All symbols</span></div>
   </div>
   <div class="topbar-actions">
+    <button class="install-btn" id="btnInstall" onclick="installPWA()">Install</button>
     <button class="icon-btn" onclick="document.getElementById('sumSec').scrollIntoView({behavior:'smooth'})"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4.3 10.5A8 8 0 0 1 18.8 7.2"/><polygon points="20.1,9 20.5,5.4 16.5,8.2" fill="currentColor" stroke-width="1"/><path d="M19.7 13.5A8 8 0 0 1 5.2 16.8"/><polygon points="3.9,15 3.5,18.6 7.5,15.8" fill="currentColor" stroke-width="1"/><path d="M14.3 9.7c-.4-.6-1.2-1-2.3-1-1.4 0-2.3.7-2.3 1.7 0 2.2 4.6 1.1 4.6 3.4 0 1.1-1 1.8-2.4 1.8-1.2 0-2.1-.5-2.6-1.2"/><line x1="12" y1="7.4" x2="12" y2="16.6"/></svg></button>
     <button class="icon-btn" onclick="openFilter()"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.5V19.5M3.6 15.6L7.5 19.5L11.4 15.6M16.5 19.5V4.5M12.6 8.4L16.5 4.5L20.4 8.4"/></svg></button>
     <button class="icon-btn" id="btnPeriod" onclick="togglePeriod()"></button>
@@ -312,7 +315,28 @@ lst.addEventListener("contextmenu",e=>e.preventDefault());
 function closeCf(){$("cf").classList.remove("open");pend=null}
 function cfDel(){if(pend){if(String(pend).startsWith("x")){X=X.filter(x=>x.id!==pend);saveX()}DEL.add(pend);saveDel()}closeCf();render()}
 function restoreDel(){DEL.clear();saveDel();closeAdd();render()}
-if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").catch(()=>{})})}
+
+let deferredPrompt=null;
+window.addEventListener("beforeinstallprompt",e=>{
+  e.preventDefault();
+  deferredPrompt=e;
+  $("btnInstall").classList.add("show");
+});
+async function installPWA(){
+  if(!deferredPrompt)return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice.catch(()=>{});
+  deferredPrompt=null;
+  $("btnInstall").classList.remove("show");
+}
+window.addEventListener("appinstalled",()=>{
+  deferredPrompt=null;
+  $("btnInstall").classList.remove("show");
+});
+
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").catch(()=>{})});
+}
 buildDD();labels();render();
 </script>
 </body>
